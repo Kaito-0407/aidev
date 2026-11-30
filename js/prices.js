@@ -1,10 +1,10 @@
 // 料金データ（USD / 100万トークン）。必ず公式ページで確認した値だけを入れ、確認日を更新する。
 // cacheRead＝キャッシュ読み込み（キャッシュヒット）の単価。キャッシュ書き込みの割増は計算に含めない（画面に明記）。
-export const FX = { usdJpy: 159.32, date: '2026-11-25', source: '欧州中央銀行の参照レート（Frankfurter経由）' };
+export const FX = { usdJpy: 159.54, date: '2026-11-27', source: '欧州中央銀行の参照レート（Frankfurter経由）' };
 
 export const PROVIDERS = {
-  anthropic: { name: 'Anthropic（Claude）', source: 'https://platform.claude.com/docs/en/about-claude/pricing', checked: '2026-11-26', batch: 0.5 },
-  openai: { name: 'OpenAI', source: 'https://platform.openai.com/docs/pricing', checked: '2026-11-26', batch: 0.5, note: '標準・短いコンテキストの料金' },
+  anthropic: { name: 'Anthropic（Claude）', source: 'https://platform.claude.com/docs/en/about-claude/pricing', checked: '2026-11-30', batch: 0.5 },
+  openai: { name: 'OpenAI', source: 'https://platform.openai.com/docs/pricing', checked: '2026-11-30', batch: 0.5, note: '標準・短いコンテキストの料金' },
 };
 
 export const MODELS = [

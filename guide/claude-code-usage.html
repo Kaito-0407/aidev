@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeの使用量・料金の確認方法｜/usage コマンドとプラン確認</title>
+<meta name="description" content="Claude Codeの使用量と料金を確認する方法を公式ドキュメントに沿って整理。/usage コマンドで見られる内容、定額プランとAPIキーでの表示の違い、/status でのログイン方法の確認、ステータスラインでの常時表示まで。">
+<link rel="canonical" href="https://aidev.k-web-lab.com/guide/claude-code-usage">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site"><p class="brand"><a href="../">AI開発ツール箱</a> ／ <a href="../">API料金計算機</a> ／ <a href="claude-code-pricing">Claude Codeの料金</a></p></header>
+<main>
+<article class="article">
+<h1>Claude Codeの使用量・料金の確認方法｜/usage コマンドとプラン確認</h1>
+<p class="lead">結論：Claude Codeの使用量は、プロンプトで <code>/usage</code> を実行すると確認できます。どのアカウント・ログイン方法で使っているかは <code>/status</code> で確認します。定額プラン（Pro・Max・Ultra）の場合、<code>/usage</code> に出る金額は請求額ではありません。</p>
+
+<h2>使用量・料金を確認するコマンド</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>コマンド</th><th>確認できること</th></tr></thead>
+<tbody>
+<tr><td><code>/usage</code></td><td>セッションの料金、プランの利用上限、利用状況の統計</td></tr>
+<tr><td><code>/cost</code>・<code>/stats</code></td><td><code>/usage</code> の別名（<code>/stats</code> は Stats タブで開く）</td></tr>
+<tr><td><code>/status</code></td><td>バージョン、モデル、アカウント、接続状況</td></tr>
+<tr><td><code>/usage-credits</code></td><td>usage credits の設定。claude.ai のサブスクリプションでログインしている場合に使え、ブラウザで設定画面が開く（Team・Enterpriseで請求権限のないメンバーは管理者に申請を送る。APIキーでのログインでは使えない）</td></tr>
+</tbody></table></div>
+<p><code>/status</code> と <code>/usage</code> は、Claudeが応答している途中でもすぐに実行されます。</p>
+
+<h2>/usage で見られる内容</h2>
+<h3>Session（セッションの料金）</h3>
+<p>Session の欄には、今のセッションのトークン使用量と、推定の金額（<code>Estimated cost</code>）が出ます。この金額は、トークン数から定価で手元で計算した見積もりです（組織の管理者が <code>modelPricing</code> を設定している場合は、その契約単価で計算されます）。公式ドキュメントでは、この欄はAPI利用者向けで、Pro・Max・Ultraの利用者は使用量がサブスクリプションに含まれるため、請求の目安にはならないと説明されています。<code>/clear</code> で新しいセッションを始めると、合計は0ドルに戻ります（v2.1.211 より前は、<code>/clear</code> の後も合計が積み上がっていました）。</p>
+
+<h3>プランの利用上限と内訳（定額プランの場合）</h3>
+<p>Pro・Max・Ultra・Team・Enterpriseのプランでは、<code>/usage</code> にプランの利用上限のバーと、何が上限に効いているかの内訳も出ます。</p>
+<ul>
+<li><strong>Attribution</strong>：最近の使用量のうち、スキル・サブエージェント・プラグイン・各MCPサーバーが占める割合</li>
+<li><strong>Recommendations</strong>：変更の提案（1行に1件。例：<code>Trim ~/code/api/CLAUDE.md</code>）。各行の割合は、その提案が関係する使用量の割合で、削減できる量ではありません</li>
+<li><strong>Loops</strong>：<code>/loop</code> など、セッション内で動く定期実行タスクのうち、最近動いた使用量の多いもの（v2.1.242 以降）</li>
+</ul>
+<p><kbd>d</kbd> と <kbd>w</kbd> で直近24時間と直近7日を切り替えられます。この内訳はこのパソコンのセッション履歴から計算した概算で、ほかの端末や claude.ai での使用分は含まれません。</p>
+
+<h3>usage credits の利用額</h3>
+<p>usage credits がオンのときは、<code>/usage</code> に usage credits の行も出ます。Pro・Max・Ultraでは今月の利用額が、月の上限を設定していればその上限と並べて表示されます。上限を設定していない場合は <code>Unlimited</code> と表示され、利用額は出ません。</p>
+
+<h2>プラン・ログイン方法の確認（/status）</h2>
+<p>定額プランのアカウントとAPIキーの両方が設定されている場合、<code>/status</code> で今どちらが使われているかを確認できます。使われていないほうには印が付きます。</p>
+<p>公式ドキュメントによると、定額プランを契約していても環境変数 <code>ANTHROPIC_API_KEY</code> が設定されていると、承認した時点からAPIキーのほうが使われます。サブスクリプションに戻すには <code>unset ANTHROPIC_API_KEY</code> を実行し、<code>/status</code> で確認します。</p>
+
+<h2>使用量を常に表示する（ステータスライン）</h2>
+<p>ステータスラインは、Claude Codeの下部に表示されるバーで、設定したシェルスクリプトの出力を表示します。<code>/statusline</code> で設定できます。スクリプトには、たとえば次のデータが渡されます。</p>
+<ul>
+<li><code>cost.total_cost_usd</code>：セッションの推定料金（ドル）。定価（管理者が <code>modelPricing</code> を設定している場合はその単価）で計算した値で、実際の請求とは異なることがある</li>
+<li><code>rate_limits.five_hour.used_percentage</code>：5時間の利用上限の使用率（0〜100）</li>
+<li><code>rate_limits.seven_day.used_percentage</code>：7日間の利用上限の使用率（0〜100）</li>
+</ul>
+<p><code>rate_limits</code> は、claude.ai の Pro・Max・Ultra の利用者（または支出上限を設定した Claude apps gateway の利用時）にだけ、セッションで最初の応答があった後に渡されます。<code>five_hour</code>・<code>seven_day</code> などの各項目は、それぞれ渡されないこともあります。</p>
+
+<h2>VS Codeの場合</h2>
+<p>VS Codeの拡張機能では、<code>/usage</code> を実行すると Account &amp; usage の画面が開き、ログイン中のアカウントと使用量が表示されます。claude.ai のプランでログインしている場合は、プランの利用上限のバーが出ます。</p>
+
+<p class="note">出典：<a href="https://code.claude.com/docs/en/costs" rel="noopener" target="_blank">Manage costs effectively</a>、<a href="https://code.claude.com/docs/en/commands" rel="noopener" target="_blank">Commands</a>、<a href="https://code.claude.com/docs/en/authentication" rel="noopener" target="_blank">Authentication</a>、<a href="https://code.claude.com/docs/en/statusline" rel="noopener" target="_blank">Status line</a>、<a href="https://code.claude.com/docs/en/vs-code" rel="noopener" target="_blank">VS Code</a>（いずれもClaude Code公式ドキュメント、2026-11-30確認）。</p>
+
+<p>定額プランとAPIの従量課金のどちらが合うかは、<a href="claude-code-pricing">Claude APIとClaude Codeの料金の違い</a>にまとめています。</p>
+<a class="cta" href="../">APIで使った場合の月額を計算する（無料）</a>
+<p class="note">コマンドの表示内容はバージョンによって変わることがあります。最新の内容は公式ドキュメントでご確認ください。</p>
+<!-- note-links --><section class="note-links"><h2>筆者のnote（実務の記録）</h2><p class="note">このサイトの作者がnoteに書いている、実際の開発での記録です。</p><ul><li><a href="https://note.com/mtgc_kaito0407/n/nad3118564c42" rel="noopener" target="_blank">noteには投稿APIがない。Claude Codeで記事を作り、公式インポートで流し込むまでの全手順</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n1ed2b4341110" rel="noopener" target="_blank">AIに実装させたら、レビューは別のモデルにやらせる。それでも最後の確認だけは自分でやる理由</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n47b9711b419f" rel="noopener" target="_blank">AIを4層で使い分けたら、APIコストが体感で4分の1になった。個人開発の会話サービスの原価設計</a>（有料・500円）</li></ul></section><!-- /note-links -->
+</article>
+</main>
+<footer class="site"><p>© AI開発ツール箱</p></footer>
+</body>
+</html>

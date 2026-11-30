@@ -77,7 +77,7 @@ const overlaps = async (p, a, others) => {
 try {
   for (const [vn, vp] of [['PC', { width: 1470, height: 840 }], ['PC1024', { width: 1024, height: 768 }], ['SP', { width: 375, height: 800 }]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
-    const pages = ['/', '/claude-md', '/guide/claude-api-pricing', '/guide/claude-md', '/guide/claude-code-pricing', '/guide/claude-md-vs-agents-md'];
+    const pages = ['/', '/claude-md', '/guide/claude-api-pricing', '/guide/claude-md', '/guide/claude-code-pricing', '/guide/claude-md-vs-agents-md', '/guide/claude-code-usage'];
     for (const u of pages) {
       const p = await ctx.newPage(); const errs = [];
       p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
@@ -90,13 +90,13 @@ try {
       ok(errs.length === 0 && over <= 0, `${vn} ${u}：エラーなし・横はみ出しなし（エラー${errs.length} ${errs.join('|')} はみ出し${over}px）`);
       if (u === '/') {
         const yen = await p.textContent('#result .big');
-        ok(yen.includes('¥13,383'), `${vn} 初期値の月額 ¥13,383（表示 ${yen}）`);
+        ok(yen.includes('¥13,401'), `${vn} 初期値の月額 ¥13,401（表示 ${yen}）`);
         ok((await p.$$('#compare tbody tr')).length === MODELS.length && (await p.$$('#compare tr.sel')).length === 1, `${vn} 比較表に全モデル・選択中1行`);
         await p.selectOption('#f-model', 'claude-opus-5-5');
         await p.fill('#f-inputTokens', '10000'); await p.fill('#f-outputTokens', '1000'); await p.fill('#f-perDay', '100');
-        ok((await p.textContent('#result .big')).includes('¥28,678'), `${vn} 入力すると再計算（Opus 5.5 → ¥28,678）`);
+        ok((await p.textContent('#result .big')).includes('¥28,717'), `${vn} 入力すると再計算（Opus 5.5 → ¥28,717）`);
         await p.reload({ waitUntil: 'networkidle' });
-        ok((await p.inputValue('#f-model')) === 'claude-opus-5-5' && (await p.textContent('#result .big')).includes('¥28,678'), `${vn} 再読み込み後も入力が残る`);
+        ok((await p.inputValue('#f-model')) === 'claude-opus-5-5' && (await p.textContent('#result .big')).includes('¥28,717'), `${vn} 再読み込み後も入力が残る`);
         const hits = await overlaps(p, '.result-panel', ['.panel:not(.result-panel)']);
         ok(hits.length === 0, `${vn} 結果欄が他の欄に重ならない（${hits.join(',') || 'なし'}）`);
         await p.screenshot({ path: path.join(OUT, `${vn}-index.png`), fullPage: true });
