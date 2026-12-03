@@ -1,10 +1,11 @@
 // 料金データ（USD / 100万トークン）。必ず公式ページで確認した値だけを入れ、確認日を更新する。
 // cacheRead＝キャッシュ読み込み（キャッシュヒット）の単価。キャッシュ書き込みの割増は計算に含めない（画面に明記）。
-export const FX = { usdJpy: 159.54, date: '2026-11-27', source: '欧州中央銀行の参照レート（Frankfurter経由）' };
+export const FX = { usdJpy: 161.36, date: '2026-12-02', source: '欧州中央銀行の参照レート（Frankfurter経由）' };
 
 export const PROVIDERS = {
-  anthropic: { name: 'Anthropic（Claude）', source: 'https://platform.claude.com/docs/en/about-claude/pricing', checked: '2026-11-30', batch: 0.5 },
-  openai: { name: 'OpenAI', source: 'https://platform.openai.com/docs/pricing', checked: '2026-11-30', batch: 0.5, note: '標準・短いコンテキストの料金' },
+  anthropic: { name: 'Anthropic（Claude）', source: 'https://platform.claude.com/docs/en/about-claude/pricing', checked: '2026-12-03', batch: 0.5 },
+  openai: { name: 'OpenAI', source: 'https://platform.openai.com/docs/pricing', checked: '2026-12-03', batch: 0.5, note: '標準・短いコンテキストの料金' },
+  google: { name: 'Google（Gemini）', source: 'https://ai.google.dev/gemini-api/docs/pricing', checked: '2026-12-03', batch: 0.5, note: '有料ティアのStandardの料金。Gemini 3.8 Flashは2026-12-31までの価格で、2027-01-01から入力$1.50・出力$7.50・キャッシュ$0.15。キャッシュの保存料金（1時間あたり）は含まない' },
 };
 
 export const MODELS = [
@@ -21,4 +22,9 @@ export const MODELS = [
   { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', p: 'openai', in: 2, out: 10, cacheRead: 0.1 },
   { id: 'gpt-6-astra', name: 'GPT-6 Astra', p: 'openai', in: 10, out: 50, cacheRead: 1 },
   { id: 'gpt-6.1-sol', name: 'GPT-6.1 Sol', p: 'openai', in: 2, out: 10, cacheRead: 0.1 },
+  { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', p: 'google', in: 4, out: 20, cacheRead: 0.2 },
+  { id: 'gemini-4-neon', name: 'Gemini 4 Neon', p: 'google', in: 3, out: 15, cacheRead: 0.15 },
+  { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', p: 'google', in: 1.5, out: 7.5, cacheRead: 0.075 },
+  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', p: 'google', in: 0.75, out: 3.75, cacheRead: 0.075 },
+  { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', p: 'google', in: 0.3, out: 2.5, cacheRead: 0.03 },
 ];

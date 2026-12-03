@@ -13,7 +13,7 @@
 <main>
 <article class="article">
 <h1>Claude APIの料金はいくら？モデル別の単価と月額の目安（日本円）</h1>
-<p class="lead">結論：同じ使い方でも、モデルの選び方で月額は最大80倍ほど変わります。1回3,000トークン入力・800トークン出力を1日200回なら、Haiku 5.5で約670円、Sonnet 5.5で約1万3千円、Opus 5.5で約2万7千円です（1ドル＝159.54円）。</p>
+<p class="lead">結論：同じ使い方でも、モデルの選び方で月額は最大80倍ほど変わります。1回3,000トークン入力・800トークン出力を1日200回なら、Haiku 5.5で約680円、Sonnet 5.5で約1万4千円、Opus 5.5で約2万7千円です（1ドル＝161.36円）。</p>
 
 <h2>料金のしくみ</h2>
 <ul>
@@ -36,26 +36,26 @@
 <tr><td>Claude Sonnet 4.6</td><td class="num">$3</td><td class="num">$15</td><td class="num">$0.30</td></tr>
 <tr><td>Claude Haiku 4.5</td><td class="num">$1</td><td class="num">$5</td><td class="num">$0.10</td></tr>
 </tbody></table></div>
-<p class="note">出典：<a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Anthropic公式 Pricing</a>（2026-11-30確認）。Haiku 5.5は、1回の入力が10万トークンを超えると入力$0.50・出力$2.50・キャッシュ読み込み$0.05になります。</p>
+<p class="note">出典：<a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Anthropic公式 Pricing</a>（2026-12-03確認）。Haiku 5.5は、1回の入力が10万トークンを超えると入力$0.50・出力$2.50・キャッシュ読み込み$0.05になります。</p>
 
 <h2>月額の目安：1日200回・30日の場合</h2>
-<p>条件：1回の入力3,000トークン、出力800トークン、キャッシュなし、1ドル＝159.54円。</p>
+<p>条件：1回の入力3,000トークン、出力800トークン、キャッシュなし、1ドル＝161.36円。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>モデル</th><th class="num">月額（ドル）</th><th class="num">月額（円）</th></tr></thead>
 <tbody>
-<tr><td>Claude Haiku 5.5</td><td class="num">$4.2</td><td class="num">¥670</td></tr>
-<tr><td>Claude Haiku 4.5</td><td class="num">$42</td><td class="num">¥6,701</td></tr>
-<tr><td>Claude Sonnet 5.5</td><td class="num">$84</td><td class="num">¥13,401</td></tr>
-<tr><td>Claude Sonnet 4.6</td><td class="num">$126</td><td class="num">¥20,102</td></tr>
-<tr><td>Claude Opus 5.5</td><td class="num">$168</td><td class="num">¥26,803</td></tr>
-<tr><td>Claude Fable 5.2</td><td class="num">$336</td><td class="num">¥53,605</td></tr>
+<tr><td>Claude Haiku 5.5</td><td class="num">$4.2</td><td class="num">¥678</td></tr>
+<tr><td>Claude Haiku 4.5</td><td class="num">$42</td><td class="num">¥6,777</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td class="num">$84</td><td class="num">¥13,554</td></tr>
+<tr><td>Claude Sonnet 4.6</td><td class="num">$126</td><td class="num">¥20,331</td></tr>
+<tr><td>Claude Opus 5.5</td><td class="num">$168</td><td class="num">¥27,108</td></tr>
+<tr><td>Claude Fable 5.2</td><td class="num">$336</td><td class="num">¥54,217</td></tr>
 </tbody></table></div>
 <p>計算式：（3,000 × 入力単価 ＋ 800 × 出力単価）÷ 100万 × 6,000回。Sonnet 5.5なら（3,000×2＋800×10）÷100万＝0.014ドルが1回分です。</p>
 
 <h2>キャッシュとバッチでどれだけ下がるか（Sonnet 5.5）</h2>
 <ul>
-<li>入力の半分がキャッシュ読み込みになる場合：¥13,401 → <strong>¥10,673</strong></li>
-<li>バッチ処理にした場合：¥13,401 → <strong>¥6,701</strong>（半額）</li>
+<li>入力の半分がキャッシュ読み込みになる場合：¥13,554 → <strong>¥10,795</strong></li>
+<li>バッチ処理にした場合：¥13,554 → <strong>¥6,777</strong>（半額）</li>
 </ul>
 <p>なお、キャッシュに最初に書き込むときは割増があります（5分保持は入力単価の1.25倍、1時間保持は2倍）。公式によると、5分保持は1回読み込めば、1時間保持は2回読み込めば元が取れます。この割増は上の計算と計算機には含めていません。</p>
 
@@ -68,7 +68,7 @@
 
 <a class="cta" href="../">自分の条件で月額を計算する（無料）</a>
 <p class="note">料金は変わることがあります。実際の請求額は公式の料金ページと請求画面でご確認ください。この記事の単価は毎週、公式ページと照合しています。</p>
-<!-- note-links --><section class="note-links"><h2>筆者のnote（実務の記録）</h2><p class="note">このサイトの作者がnoteに書いている、実際の開発での記録です。</p><ul><li><a href="https://note.com/mtgc_kaito0407/n/nad3118564c42" rel="noopener" target="_blank">noteには投稿APIがない。Claude Codeで記事を作り、公式インポートで流し込むまでの全手順</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n1ed2b4341110" rel="noopener" target="_blank">AIに実装させたら、レビューは別のモデルにやらせる。それでも最後の確認だけは自分でやる理由</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n47b9711b419f" rel="noopener" target="_blank">AIを4層で使い分けたら、APIコストが体感で4分の1になった。個人開発の会話サービスの原価設計</a>（有料・500円）</li></ul></section><!-- /note-links -->
+<!-- note-links --><section class="note-links"><h2>筆者のnote（実務の記録）</h2><p class="note">このサイトの作者がnoteに書いている、実際の開発での記録です。</p><ul><li><a href="https://note.com/mtgc_kaito0407/n/n0223177e4c66" rel="noopener" target="_blank">AIに記事を書かせたら、架空の体験談だらけだった。素材の縛りと別人格の辛口レビューで直した3つの対策</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/nad3118564c42" rel="noopener" target="_blank">noteには投稿APIがない。Claude Codeで記事を作り、公式インポートで流し込むまでの全手順</a>（有料・500円）</li><li><a href="https://note.com/mtgc_kaito0407/n/n1ed2b4341110" rel="noopener" target="_blank">AIに実装させたら、レビューは別のモデルにやらせる。それでも最後の確認だけは自分でやる理由</a>（有料・500円）</li></ul></section><!-- /note-links -->
 </article>
 </main>
 <footer class="site"><p>© AI開発ツール箱</p></footer>
