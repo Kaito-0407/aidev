@@ -88,6 +88,14 @@ try {
       const clipped = await p.$$eval('.table-wrap, pre', (ws) => ws.filter((w) => w.scrollWidth > w.clientWidth + 1).map((w) => w.querySelector('table')?.id || w.querySelector('th')?.textContent));
       ok(clipped.length === 0, `${vn} ${u}：表が見切れない（${clipped.join(',') || 'なし'}）`);
       ok(errs.length === 0 && over <= 0, `${vn} ${u}：エラーなし・横はみ出しなし（エラー${errs.length} ${errs.join('|')} はみ出し${over}px）`);
+      ok(((await p.textContent('footer .ad-note').catch(() => '')) || '').includes('Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。'), `${vn} ${u}：フッターにAmazonアソシエイトの表記`);
+      if (u.startsWith('/guide/')) {
+        const books = await p.$$eval('.books li', (lis) => lis.map((li) => ({ pr: li.querySelector('.pr')?.textContent, rel: li.querySelector('a')?.rel, href: li.querySelector('a')?.href, text: li.textContent })));
+        const AF = 'https://af.moshimo.com/af/c/click?a_id=5965520&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F';
+        ok(books.length >= 2 && books.every((b) => b.pr === 'PR（広告）' && b.rel === 'sponsored nofollow noopener' && b.href.startsWith(AF) && b.text.includes('著者：')),
+          `${vn} ${u}：参考書籍${books.length}冊すべてにPR表記・rel=sponsored・もしも経由のリンク`);
+        ok(books.every((b) => !/見積|確定申告|事務処理/.test(b.text)), `${vn} ${u}：別サイト向けの本（見積書・確定申告）を載せていない`);
+      }
       if (u === '/') {
         const yen = await p.textContent('#result .big');
         ok(yen.includes('¥13,554'), `${vn} 初期値の月額 ¥13,554（表示 ${yen}）`);

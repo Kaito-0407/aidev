@@ -60,3 +60,9 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .note-links { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--line); }
 .note-links h2 { margin-top: 12px; }
 .ad-note { margin-top: 8px; font-size: .8rem; }
+.books { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--line); }
+.books h2 { margin-top: 12px; }
+.books ul { padding-left: 20px; }
+.books li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.books .pr { display: inline-block; font-size: .72rem; color: var(--t2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-right: 6px; vertical-align: 1px; }
+.books .book-author { color: var(--t2); font-size: .88rem; }
