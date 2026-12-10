@@ -15,7 +15,7 @@
 <main>
 <article class="article">
 <h1>Claude APIとClaude Codeの料金の違い｜定額プランと従量課金はどちらが得？</h1>
-<p class="lead">結論：Claude Codeは、定額プラン（Pro 月$20〜）でログインして使うか、APIキーでトークン単位の従量課金で使うかを選べます。毎日しっかり使うなら定額プラン、たまに使う・自動処理に組み込むならAPIの従量課金が向いています（1ドル＝161.36円）。</p>
+<p class="lead">結論：Claude Codeは、定額プラン（Pro 月$20〜）でログインして使うか、APIキーでトークン単位の従量課金で使うかを選べます。毎日しっかり使うなら定額プラン、たまに使う・自動処理に組み込むならAPIの従量課金が向いています（1ドル＝161.19円）。</p>
 
 <h2>2つの払い方</h2>
 <div class="table-wrap"><table>
@@ -31,22 +31,22 @@
 <thead><tr><th>プラン</th><th class="num">月額</th><th>利用量の目安</th></tr></thead>
 <tbody>
 <tr><td>Free</td><td class="num">$0</td><td>Claude Codeは使えない</td></tr>
-<tr><td>Pro</td><td class="num">$20<br>¥3,227</td><td>Freeより多い</td></tr>
-<tr><td>Max</td><td class="num">$100<br>¥16,136</td><td>Proの5倍</td></tr>
-<tr><td>Ultra</td><td class="num">$200<br>¥32,272</td><td>週あたりProの10倍</td></tr>
-<tr><td>Team<br>スタンダード席</td><td class="num">$25<br>¥4,034</td><td>Proより多い</td></tr>
-<tr><td>Team<br>プレミアム席</td><td class="num">$125<br>¥20,170</td><td>スタンダード席の5倍</td></tr>
+<tr><td>Pro</td><td class="num">$20<br>¥3,224</td><td>Freeより多い</td></tr>
+<tr><td>Max</td><td class="num">$100<br>¥16,119</td><td>Proの5倍</td></tr>
+<tr><td>Ultra</td><td class="num">$200<br>¥32,238</td><td>週あたりProの10倍</td></tr>
+<tr><td>Team<br>スタンダード席</td><td class="num">$25<br>¥4,030</td><td>Proより多い</td></tr>
+<tr><td>Team<br>プレミアム席</td><td class="num">$125<br>¥20,149</td><td>スタンダード席の5倍</td></tr>
 </tbody></table></div>
-<p class="note">出典：<a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude公式 Plans &amp; pricing</a>（2026-11-26確認）。月額は月払いの場合。年払いならProは月$17（¥2,743・$200前払い）、Teamはスタンダード席$20（¥3,227）・プレミアム席$100（¥16,136）です。Teamは1席あたりの料金で、2〜150人向け。Ultraは本人確認済みのアカウントなら5時間ごとの上限がありません。Maxには毎月$100、Ultraには毎月$200のAPIクレジットが付きます。Enterpriseは1席$20/月（年払い・20席から）にAPI単価での利用料が加わります。</p>
+<p class="note">出典：<a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude公式 Plans &amp; pricing</a>（2026-11-26確認）。月額は月払いの場合。年払いならProは月$17（¥2,740・$200前払い）、Teamはスタンダード席$20（¥3,224）・プレミアム席$100（¥16,119）です。Teamは1席あたりの料金で、2〜150人向け。Ultraは本人確認済みのアカウントなら5時間ごとの上限がありません。Maxには毎月$100、Ultraには毎月$200のAPIクレジットが付きます。Enterpriseは1席$20/月（年払い・20席から）にAPI単価での利用料が加わります。</p>
 
 <h2>APIの従量課金だといくらになる？</h2>
-<p>公式ドキュメントによると、企業での利用の平均は<strong>1人1日あたり約$13（約¥2,098）、1か月あたり$150〜250（約¥24,204〜¥40,340）</strong>で、90%の利用者は1日$30（約¥4,841）未満に収まっています。</p>
+<p>公式ドキュメントによると、企業での利用の平均は<strong>1人1日あたり約$13（約¥2,095）、1か月あたり$150〜250（約¥24,179〜¥40,298）</strong>で、90%の利用者は1日$30（約¥4,836）未満に収まっています。</p>
 <p>計算機と同じ計算で、1回の入力5万トークン・出力1,500トークンを1日100回・月20日使った場合の例です。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>モデル</th><th class="num">キャッシュなし</th><th class="num">キャッシュ90%</th></tr></thead>
 <tbody>
-<tr><td>Sonnet 5.5</td><td class="num">$230<br>¥37,113</td><td class="num">$59<br>¥9,520</td></tr>
-<tr><td>Opus 5.5</td><td class="num">$460<br>¥74,226</td><td class="num">$118<br>¥19,040</td></tr>
+<tr><td>Sonnet 5.5</td><td class="num">$230<br>¥37,074</td><td class="num">$59<br>¥9,510</td></tr>
+<tr><td>Opus 5.5</td><td class="num">$460<br>¥74,147</td><td class="num">$118<br>¥19,020</td></tr>
 </tbody></table></div>
 <p class="note">「キャッシュ90%」は入力の90%がキャッシュ読み込みになる場合。キャッシュ書き込みの割増は含めていません。Claude Codeは会話の前半を繰り返し送るため、実際はキャッシュ読み込みの割合が高くなりやすいです。出典：<a href="https://code.claude.com/docs/en/costs" rel="noopener" target="_blank">Claude Code公式 Manage costs effectively</a>、<a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Anthropic公式 Pricing</a>（いずれも2026-11-26確認）。</p>
 

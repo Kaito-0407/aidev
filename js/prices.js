@@ -1,11 +1,11 @@
 // 料金データ（USD / 100万トークン）。必ず公式ページで確認した値だけを入れ、確認日を更新する。
 // cacheRead＝キャッシュ読み込み（キャッシュヒット）の単価。キャッシュ書き込みの割増は計算に含めない（画面に明記）。
-export const FX = { usdJpy: 161.36, date: '2026-12-02', source: '欧州中央銀行の参照レート（Frankfurter経由）' };
+export const FX = { usdJpy: 161.19, date: '2026-12-09', source: '欧州中央銀行の参照レート（Frankfurter経由）' };
 
 export const PROVIDERS = {
-  anthropic: { name: 'Anthropic（Claude）', source: 'https://platform.claude.com/docs/en/about-claude/pricing', checked: '2026-12-03', batch: 0.5 },
-  openai: { name: 'OpenAI', source: 'https://platform.openai.com/docs/pricing', checked: '2026-12-03', batch: 0.5, note: '標準・短いコンテキストの料金' },
-  google: { name: 'Google（Gemini）', source: 'https://ai.google.dev/gemini-api/docs/pricing', checked: '2026-12-03', batch: 0.5, note: '有料ティアのStandardの料金。Gemini 3.8 Flashは2026-12-31までの価格で、2027-01-01から入力$1.50・出力$7.50・キャッシュ$0.15。キャッシュの保存料金（1時間あたり）は含まない' },
+  anthropic: { name: 'Anthropic（Claude）', source: 'https://platform.claude.com/docs/en/about-claude/pricing', checked: '2026-12-10', batch: 0.5 },
+  openai: { name: 'OpenAI', source: 'https://platform.openai.com/docs/pricing', checked: '2026-12-10', batch: 0.5, note: '標準・短いコンテキストの料金' },
+  google: { name: 'Google（Gemini）', source: 'https://ai.google.dev/gemini-api/docs/pricing', checked: '2026-12-10', batch: 0.5, note: '有料ティアのStandardの料金。Gemini 3.8 Flashは2026-12-31までの価格で、2027-01-01から入力$1.50・出力$7.50・キャッシュ$0.15。キャッシュの保存料金（1時間あたり）は含まない' },
 };
 
 export const MODELS = [
