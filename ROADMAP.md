@@ -2,13 +2,14 @@
 
 各項目の（）内は、Googleの検索候補（suggestqueries.google.com、2026-11-26取得）で実際に出た語。記事のタイトルと見出しにその語を入れる。
 
-1. ガイド：Claude Codeの設定ファイルの場所と一覧（「claude code 設定ファイル 場所」「claude code 設定ファイル 一覧」「claude code 設定 おすすめ」）… settings.json のスコープ
-2. ガイド：プロンプトキャッシュとは・Claudeでの料金（「プロンプトキャッシュとは」「プロンプトキャッシュ claude」「プロンプトキャッシュ 時間」）… 5分・1時間、書き込み割増を含めた計算例
-3. ガイド：Claude APIの無料枠と始め方（「claude api 料金 無料 枠」「claude api キー 使い方」）… 公式に無料枠の記載がなければ「ない」と書かず、確認できた事実だけ
-4. 計算機：キャッシュ書き込み（5分1.25倍・1時間2倍）を任意で入れられるようにする
-5. CLAUDE.md作成ツール：`.claude/rules/` の paths 付きルールファイルも作れるようにする
+1. ガイド：プロンプトキャッシュとは・Claudeでの料金（「プロンプトキャッシュとは」「プロンプトキャッシュ claude」「プロンプトキャッシュ 時間」）… 5分・1時間、書き込み割増を含めた計算例
+2. ガイド：Claude APIの無料枠と始め方（「claude api 料金 無料 枠」「claude api キー 使い方」）… 公式に無料枠の記載がなければ「ない」と書かず、確認できた事実だけ
+3. 計算機：キャッシュ書き込み（5分1.25倍・1時間2倍）を任意で入れられるようにする
+4. CLAUDE.md作成ツール：`.claude/rules/` の paths 付きルールファイルも作れるようにする
 
 ## 完了
+- ガイド：Claude Codeの設定ファイルの場所と一覧（「claude code 設定ファイル 場所」「claude code 設定ファイル 一覧」「claude code settings.json 場所」、2026-12-17）
+- 計算機のOpenAIを公式の標準表に合わせて入れ替え（GPT-6.3 Astra・6.2 Sol・6.1 Terra・6 Luna、2026-12-17）
 - ガイド：Claude Codeは無料で使える？（「claude code 無料」「claude code 無料で使う方法」「claude code 無料プラン」、2026-12-10）
 - 計算機にGeminiの料金を追加（4 Carbon・4 Neon・4 Hydrogen・3.8 Flash・3.5 Flash-Lite、2026-12-03）。3.8 Flashは2027-01-01に値上げ予定なので、その週の照合で単価を更新する
 - ガイド：Claude Codeの使用量・料金の確認方法（「claude code 使用量 確認」「claude code 料金確認」「claude code プラン確認」、2026-11-30）

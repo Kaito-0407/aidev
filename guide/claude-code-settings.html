@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeの設定ファイルの場所と一覧｜settings.jsonの4つのスコープと優先順位</title>
+<meta name="description" content="Claude Codeの設定ファイル（settings.json）の場所を公式ドキュメントに沿って一覧で整理。ユーザー・プロジェクト共有・プロジェクト個人・管理の4つのスコープ、優先順位、MCPの設定ファイル、設定が効いているかの確認方法まで。">
+<link rel="canonical" href="https://aidev.k-web-lab.com/guide/claude-code-settings">
+<link rel="stylesheet" href="../css/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1KSQ2SWK8R"></script>
+<script src="/js/ga.js"></script>
+</head>
+<body>
+<header class="site"><p class="brand"><a href="../">AI開発ツール箱</a> ／ <a href="../claude-md">CLAUDE.md作成ツール</a> ／ <a href="claude-md">CLAUDE.mdの書き方</a></p></header>
+<main>
+<article class="article">
+<h1>Claude Codeの設定ファイルの場所と一覧｜settings.jsonの4つのスコープと優先順位</h1>
+<p class="lead">結論：Claude Codeの設定ファイルは、自分用の <code>~/.claude/settings.json</code>、チームで共有する <code>.claude/settings.json</code>、そのプロジェクトだけの自分用 <code>.claude/settings.local.json</code>、組織が配る管理設定の4種類です。同じ項目が複数にあるときは、管理設定 → コマンドライン → プロジェクト個人 → プロジェクト共有 → ユーザーの順に優先されます（一部例外あり）。</p>
+
+<h2>設定ファイルの場所（4つのスコープ）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>スコープ</th><th>ファイル</th><th>効く範囲</th></tr></thead>
+<tbody>
+<tr><td>ユーザー</td><td><code>~/.claude/settings.json</code></td><td>このパソコンの自分の全プロジェクト</td></tr>
+<tr><td>プロジェクト共有</td><td><code>.claude/settings.json</code></td><td>そのフォルダで作業する全員（Gitにコミットするとチームに共有）</td></tr>
+<tr><td>プロジェクト個人</td><td><code>.claude/settings.local.json</code></td><td>そのプロジェクトの自分だけ</td></tr>
+<tr><td>管理</td><td><code>managed-settings.json</code> など</td><td>組織が配布した全員</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>~/.claude</code> はホームフォルダの中の <code>.claude</code> フォルダ、<code>.claude</code> はプロジェクトの中の <code>.claude</code> フォルダです。Windowsでは <code>~/.claude</code> は <code>%USERPROFILE%\.claude</code> です。</li>
+<li>インストールしただけでは設定ファイルは作られません。ユーザー設定はテーマなどを保存したとき、<code>.claude/settings.local.json</code> は許可の確認で「Yes, and don't ask again」などの継続的な許可をしたときに、Claude Codeが作ります（どちらも自分で作ることもできます）。</li>
+<li>Claude Codeは、まだ除外されていないGitリポジトリで <code>.claude/settings.local.json</code> を初めて書き込むとき、グローバルなGit除外ファイルに <code>**/.claude/settings.local.json</code> を追加し、どのリポジトリでもコミットされないようにします。自分で手作りし、まだClaude Codeが書き込んでいない場合は、自分で <code>.gitignore</code> に追加します。</li>
+<li>環境変数 <code>CLAUDE_CONFIG_DIR</code> を設定すると、ホームフォルダ側の設定などをほかの場所に置けます。</li>
+</ul>
+
+<h2>優先順位</h2>
+<p>同じ項目が複数のファイルにあるときは、上にあるものが優先されます。</p>
+<ol>
+<li>管理設定（組織が配布。自分の設定ファイルや <code>--settings</code> では上書きできない。ただし、一部のセキュリティ関連の項目は下位の、より厳しい値が優先され、<code>--model</code> などのフラグでそのセッションだけ変えられる管理項目もある）</li>
+<li>コマンドライン（<code>--settings</code> で渡したもの。そのセッションだけ）</li>
+<li>プロジェクト個人（<code>.claude/settings.local.json</code>）</li>
+<li>プロジェクト共有（<code>.claude/settings.json</code>）</li>
+<li>ユーザー（<code>~/.claude/settings.json</code>）</li>
+</ol>
+<p>ただし、<code>permissions.allow</code> のような配列の項目の多くは、どれか1つが選ばれるのではなく、各ファイルの内容が合わさります（<code>fallbackModel</code> などモデル関連の4項目は独自のルールに従います）。環境変数はこの順番には入らず、項目ごとにどちらが優先されるかが決まっています。</p>
+
+<h2>ほかの設定ファイルの一覧</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>ファイル</th><th>場所</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>CLAUDE.md</code></td><td>プロジェクト・ホーム</td><td>毎回読み込まれる指示</td></tr>
+<tr><td><code>rules/*.md</code></td><td>プロジェクト・ホーム</td><td>テーマ別の指示（対象ファイルを絞れる）</td></tr>
+<tr><td><code>.mcp.json</code></td><td>プロジェクトのみ</td><td>チームで共有するMCPサーバー</td></tr>
+<tr><td><code>~/.claude.json</code></td><td>ホームのみ</td><td>アカウント情報、個人のMCPサーバーなど（Claude Codeが書き込む）</td></tr>
+<tr><td><code>skills/&lt;名前&gt;/SKILL.md</code></td><td>プロジェクト・ホーム</td><td><code>/名前</code> で呼び出す（またはClaudeが自動で使う）再利用できるプロンプト</td></tr>
+<tr><td><code>agents/*.md</code></td><td>プロジェクト・ホーム</td><td>サブエージェントの定義</td></tr>
+<tr><td><code>keybindings.json</code></td><td>ホームのみ</td><td>キーボードショートカット</td></tr>
+</tbody></table></div>
+<p>プロジェクト側のファイルは <code>.claude/</code> の中に置きます（<code>CLAUDE.md</code> と <code>.mcp.json</code> はプロジェクトのルート）。ホーム側は <code>~/.claude/</code> の中です（<code>~/.claude.json</code> はホームフォルダ直下）。CLAUDE.mdの書き方は<a href="claude-md">CLAUDE.mdの書き方</a>にまとめています。</p>
+
+<h2>settings.jsonの書き方の例</h2>
+<p>公式ドキュメントの例です。lintとテストのコマンドを確認なしで実行させ、<code>.env</code> ファイルを読ませない設定です。</p>
+<pre><code>{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run test *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}</code></pre>
+<ul>
+<li>設定ファイルは厳密なJSONです。<code>//</code> のコメントや末尾のカンマがあるとエラーになります。</li>
+<li><code>$schema</code> の行を入れると、VS Codeなどのエディタで入力補完と検証が使えます。</li>
+</ul>
+
+<h2>設定が効いているかの確認</h2>
+<ul>
+<li>Claude Codeで <code>/status</code> を実行すると、Statusタブの <code>Setting sources</code> の行に、読み込まれている設定（例：User settings、Project local settings）が出ます。</li>
+<li>多くの変更は保存するとすぐ反映されます。ただし <code>model</code> などは起動時にだけ読まれるので、実行中に変えるときは <code>/model</code> を使います。</li>
+<li>読み込めなかった設定は <code>claude doctor</code> で一覧できます。</li>
+</ul>
+
+<p class="note">出典：<a href="https://code.claude.com/docs/en/settings" rel="noopener" target="_blank">Settings files and precedence</a>、<a href="https://code.claude.com/docs/en/claude-directory" rel="noopener" target="_blank">Explore the .claude directory</a>（いずれもClaude Code公式ドキュメント、2026-12-17確認）。</p>
+
+<a class="cta" href="../claude-md">質問に答えて CLAUDE.md を作る（無料）</a>
+<p class="note">設定の内容はバージョンによって変わることがあります。最新の内容は公式ドキュメントでご確認ください。</p>
+<!-- books --><section class="books"><h2>参考書籍</h2><p class="note">楽天ブックスの商品ページへのリンクです（もしもアフィリエイト経由の広告リンク）。</p><ul><li><span class="pr">PR（広告）</span><a href="https://af.moshimo.com/af/c/click?a_id=5965520&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18803665%2F" rel="sponsored nofollow noopener" target="_blank">Claude Code実践レシピ集 ～「やりたいこと」から逆引きできる73の実践ノウハウ</a><span class="book-author">（著者：Oikon）</span></li><li><span class="pr">PR（広告）</span><a href="https://af.moshimo.com/af/c/click?a_id=5965520&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18748006%2F" rel="sponsored nofollow noopener" target="_blank">［みのるん式］ビジネスパーソンのためのClaude Code仕事術</a><span class="book-author">（著者：御田 稔）</span></li><li><span class="pr">PR（広告）</span><a href="https://af.moshimo.com/af/c/click?a_id=5965520&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18466398%2F" rel="sponsored nofollow noopener" target="_blank">生成AI時代のソフトウェア開発 ツールを賢く選択、評価、活用し、より速く効率的な開発を進めるために</a><span class="book-author">（著者：Sergio Pereira）</span></li><li><span class="pr">PR（広告）</span><a href="https://af.moshimo.com/af/c/click?a_id=5965520&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18432677%2F" rel="sponsored nofollow noopener" target="_blank">エンジニアのための生成AI入門 はじめての生成AIアプリ開発からエージェント開発まで</a><span class="book-author">（著者：高橋 あおい）</span></li></ul></section><!-- /books -->
+</article>
+</main>
+<footer class="site"><p>© AI開発ツール箱</p><p class="ad-note">当サイトはアフィリエイトプログラム（もしもアフィリエイト経由のAmazonアソシエイト・楽天アフィリエイトなど）に参加しており、広告を掲載しています。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。<a href="../policy">広告とプライバシーについて</a></p></footer>
+</body>
+</html>
